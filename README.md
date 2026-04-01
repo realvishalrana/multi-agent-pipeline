@@ -43,6 +43,10 @@ See [`DECISIONS.md`](DECISIONS.md) for the five intentionally ambiguous areas (t
 - **Testing:** add reducer tests for `applyRunEvent` and a smoke test that replays fixtures without throwing.  
 - **Citation links:** citations are structured but not hyperlinked to real URLs.
 
+## Acknowledgements & tooling disclosure
+
+**AI assistance:** Parts of this codebase and docs were written or refactored with **AI coding tools** (e.g. Cursor). The author reviewed outputs and owns product decisions documented in [`DECISIONS.md`](DECISIONS.md).
+
 ## Scripts
 
 | Command        | Purpose        |
