@@ -1,0 +1,5 @@
+/* Custom global overrides */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+}

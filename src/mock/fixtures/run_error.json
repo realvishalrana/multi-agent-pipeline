@@ -1,0 +1,90 @@
+[
+  {
+    "type": "run_started",
+    "run_id": "r_err_001",
+    "query": "Compare EU CBAM scope vs UK ETS for steel imports (2024)",
+    "timestamp": 1710000000000
+  },
+  {
+    "type": "agent_thought",
+    "task_id": null,
+    "thought": "Session initialized — streaming events to client.",
+    "timestamp": 1710000000100
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "coordinator",
+    "thought": "Plan: (1) baseline EU CBAM text, (2) UK ETS alignment, (3) cross-border steel case study — pending.",
+    "timestamp": 1710000000500
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_001",
+    "label": "Extract EU CBAM legal scope (steel)",
+    "agent": "policy_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": [],
+    "timestamp": 1710000001000
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_001",
+    "tool": "eur_lex_search",
+    "input_summary": "CBAM Regulation steel sectors",
+    "timestamp": 1710000002000
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_001",
+    "tool": "eur_lex_search",
+    "output_summary": "Articles 2–5 retrieved; sector list confirmed.",
+    "timestamp": 1710000003500
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_001",
+    "content": "CBAM covers iron/steel HS headings 72–73 for imported goods.",
+    "is_final": true,
+    "quality_score": 0.87,
+    "timestamp": 1710000004500
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_001",
+    "status": "complete",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1710000004700
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_002",
+    "label": "Map UK ETS steel coverage",
+    "agent": "policy_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": ["t_001"],
+    "timestamp": 1710000005000
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_002",
+    "tool": "gov_uk_search",
+    "input_summary": "UK ETS steel sectors 2024",
+    "timestamp": 1710000006000
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "coordinator",
+    "thought": "After t_002 baseline, spawn t_003 for transborder steel case study.",
+    "timestamp": 1710000006500
+  },
+  {
+    "type": "run_error",
+    "run_id": "r_err_001",
+    "message": "Coordinator encountered an unrecoverable error. Partial results may be available.",
+    "timestamp": 1710000008000
+  }
+]
